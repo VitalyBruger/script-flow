@@ -1,0 +1,76 @@
+Let's say I have a database of scripts. Each script has an arbitrary number of dependencies. The dependencies are expressed as a list of scriptIds that need to be executed before a given script. There are no circular dependencies. I want to come up with an execution plan so that I can run all of the scripts in a sane order.
+
+Build a Vue.js component that creates execution plans for scripts with dependencies. Scripts must run in the correct order, with independent scripts running in parallel "waves".
+
+Requirements:
+
+Core Features
+
+Input: List of scripts with dependencies
+
+Output: Execution waves (scripts that can run simultaneously)
+
+Validation: Handle missing dependencies with warnings
+
+Statistics: Show total waves, scripts per wave, and execution efficiency
+
+TypeScript Interface
+
+typescript
+
+interface VulnerabilityScript {
+
+scriptId: number;
+
+dependencies: number[];
+
+}
+
+// Expected output format
+
+interface ExecutionPlan {
+
+waves: number[][]; // 1,8], [2,9], [3,10
+
+warnings: string[]; // Missing dependency warnings
+
+efficiency: number; // 0.0 to 1.0 scale
+
+}
+
+Example:
+
+Input:
+
+typescript
+
+[
+
+{ scriptId: 1, dependencies: [] },
+
+{ scriptId: 2, dependencies: [1] },
+
+{ scriptId: 3, dependencies: [1, 2] },
+
+{ scriptId: 4, dependencies: [99] }, // Missing!
+
+]
+
+Expected Output:
+
+Wave 1: [1]
+
+Wave 2: [2]
+
+Wave 3: [3]
+
+Warning: Script 4 depends on missing script 99
+
+Efficiency: 0.33
+
+Deliverables:
+
+Vue.js component with TypeScript
+Algorithm implementation (topological sorting)
+Basic UI to input scripts and display results
+Unit tests for the core algorithm

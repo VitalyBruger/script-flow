@@ -1,0 +1,98 @@
+[
+  {
+    "scriptId": 1,
+    "dependencies": []
+  },
+  {
+    "scriptId": 2,
+    "dependencies": [1]
+  },
+  {
+    "scriptId": 3,
+    "dependencies": [1, 2]
+  },
+  {
+    "scriptId": 4,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 5,
+    "dependencies": [6]
+  },
+  {
+    "scriptId": 6,
+    "dependencies": [5]
+  },
+  {
+    "scriptId": 7,
+    "dependencies": [3]
+  },
+  {
+    "scriptId": 8,
+    "dependencies": [7]
+  },
+  {
+    "scriptId": 9,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 10,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 11,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 12,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 13,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 14,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 15,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 16,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 17,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 18,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 19,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 20,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 21,
+    "dependencies": [99]
+  },
+  {
+    "scriptId": 22,
+    "dependencies": []
+  },
+  {
+    "scriptId": 23,
+    "dependencies": [22]
+  },
+  {
+    "scriptId": 24,
+    "dependencies": [22]
+  }
+]
