@@ -7,7 +7,7 @@ export function calculateExecutionPlan(scripts: VulnerabilityScript[]): Executio
   const processed = new Set<number>()
   const allIds = new Set(scripts.map((s) => s.scriptId))
 
-  // 1. Preliminary analysis: identifying references to non-existent scripts
+  // 1. Preliminary analysis: identifying references to non-existent scripts or duplicated ids
   const scriptsWithMissingDeps = scripts.filter((s) =>
     s.dependencies.some((depId) => !allIds.has(depId)),
   )
@@ -19,8 +19,24 @@ export function calculateExecutionPlan(scripts: VulnerabilityScript[]): Executio
     })
   })
 
+  const existing = new Set<number>()
+  const scriptsWithDuplicatedId = new Set<number>()
+
+  scripts.forEach((s) => {
+    if (existing.has(s.scriptId) && !scriptsWithDuplicatedId.has(s.scriptId)) {
+      scriptsWithDuplicatedId.add(s.scriptId)
+      warnings.push(`Warning: Script ${s.scriptId} duplicatied`)
+    } else {
+      existing.add(s.scriptId)
+    }
+  })
+
   // Filter only scripts whose dependencies exist in the current set
-  const validScripts = scripts.filter((s) => s.dependencies.every((depId) => allIds.has(depId)))
+  const validScripts = scripts.filter(
+    (s) =>
+      !scriptsWithDuplicatedId.has(s.scriptId) &&
+      s.dependencies.every((depId) => allIds.has(depId)),
+  )
 
   // 2. Preparation for Topological Sorting (Kahn's Algorithm)
 
@@ -39,7 +55,7 @@ export function calculateExecutionPlan(scripts: VulnerabilityScript[]): Executio
     })
   })
 
-  // Initialize the first wave: scripts with zero dependencies (inDegree === 0)
+  //Initialize the first wave: scripts with zero dependencies (inDegree === 0)
   let queue = validScripts
     .filter((s) => (inDegree.get(s.scriptId) || 0) === 0)
     .map((s) => s.scriptId)
