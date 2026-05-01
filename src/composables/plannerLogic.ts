@@ -61,8 +61,16 @@ export function calculateExecutionPlan(scripts: VulnerabilityScript[]): Executio
     .map((s) => s.scriptId)
 
   // 3. Execution wave formation process
+  const maxScriptInWave = 3
+
   while (queue.length > 0) {
-    waves.push([...queue]) // Add current group of parallel scripts to the plan
+    const tempQueue = [...queue]
+
+    // Divide the wave into a maximum of 3 scripts each
+    while (tempQueue.length > 0) {
+      waves.push(tempQueue.splice(0, maxScriptInWave))
+    }
+
     const nextQueue: number[] = []
 
     // Process each script in the current wave

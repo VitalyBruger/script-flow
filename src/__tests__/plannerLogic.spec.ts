@@ -86,12 +86,27 @@ describe('plannerLogic', () => {
     expect(plan.warnings).toContain('Warning: Script 6 depends on missing script 99')
   })
 
-  it.only('check for duplicated script ids', () => {
+  it('check for duplicated script ids', () => {
     const scripts: VulnerabilityScript[] = [
       { scriptId: 1, dependencies: [] },
       { scriptId: 1, dependencies: [] },
     ]
     const plan = calculateExecutionPlan(scripts)
     expect(plan.warnings).toContain('Warning: Script 1 duplicatied')
+  })
+
+  it('wave should have 3 scripts max', () => {
+    const scripts: VulnerabilityScript[] = [
+      { scriptId: 1, dependencies: [] },
+      { scriptId: 2, dependencies: [] },
+      { scriptId: 3, dependencies: [] },
+      { scriptId: 4, dependencies: [] },
+      { scriptId: 5, dependencies: [1] },
+      { scriptId: 6, dependencies: [2] },
+    ]
+    const plan = calculateExecutionPlan(scripts)
+    expect(plan.waves).toEqual([[1, 2, 3], [4], [5, 6]])
+    expect(plan.efficiency).toBe(0.33)
+    expect(plan.warnings).toHaveLength(0)
   })
 })
